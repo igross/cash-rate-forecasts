@@ -3,12 +3,12 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-11-30T04:06:25Z",
-  "quoteDate": "2026-11-30",
+  "scrapedAt": "2026-12-01T05:58:47Z",
+  "quoteDate": "2026-12-01",
   "points": [
     {
       "month": "2026-12",
-      "ratePct": 4.844999999999999
+      "ratePct": 4.849999999999994
     },
     {
       "month": "2027-01",
@@ -20,59 +20,63 @@
     },
     {
       "month": "2027-03",
-      "ratePct": 4.829999999999998
+      "ratePct": 4.844999999999999
     },
     {
       "month": "2027-04",
-      "ratePct": 4.804999999999993
+      "ratePct": 4.825000000000003
     },
     {
       "month": "2027-05",
-      "ratePct": 4.745000000000005
+      "ratePct": 4.769999999999996
     },
     {
       "month": "2027-06",
-      "ratePct": 4.709999999999994
+      "ratePct": 4.739999999999995
     },
     {
       "month": "2027-07",
-      "ratePct": 4.644999999999996
+      "ratePct": 4.679999999999993
     },
     {
       "month": "2027-08",
-      "ratePct": 4.584999999999994
+      "ratePct": 4.620000000000005
     },
     {
       "month": "2027-09",
-      "ratePct": 4.549999999999997
+      "ratePct": 4.584999999999994
     },
     {
       "month": "2027-10",
-      "ratePct": 4.474999999999994
+      "ratePct": 4.530000000000001
     },
     {
       "month": "2027-11",
-      "ratePct": 4.390000000000001
+      "ratePct": 4.444999999999993
     },
     {
       "month": "2027-12",
-      "ratePct": 4.359999999999999
+      "ratePct": 4.420000000000002
     },
     {
       "month": "2028-01",
-      "ratePct": 4.340000000000003
+      "ratePct": 4.399999999999991
     },
     {
       "month": "2028-02",
-      "ratePct": 4.284999999999997
+      "ratePct": 4.349999999999994
     },
     {
       "month": "2028-03",
-      "ratePct": 4.280000000000001
+      "ratePct": 4.344999999999999
     },
     {
       "month": "2028-04",
-      "ratePct": 4.234999999999999
+      "ratePct": 4.299999999999997
+    },
+    {
+      "month": "2028-05",
+      "ratePct": 4.274999999999991
     }
   ]
 }
