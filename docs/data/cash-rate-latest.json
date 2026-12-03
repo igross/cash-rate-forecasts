@@ -3,8 +3,8 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-12-02T02:00:36Z",
-  "quoteDate": "2026-12-02",
+  "scrapedAt": "2026-12-03T00:48:22Z",
+  "quoteDate": "2026-12-03",
   "points": [
     {
       "month": "2026-12",
@@ -12,71 +12,71 @@
     },
     {
       "month": "2027-01",
-      "ratePct": 4.844999999999999
+      "ratePct": 4.855000000000004
     },
     {
       "month": "2027-02",
-      "ratePct": 4.834999999999994
+      "ratePct": 4.864999999999995
     },
     {
       "month": "2027-03",
-      "ratePct": 4.844999999999999
+      "ratePct": 4.840000000000003
     },
     {
       "month": "2027-04",
-      "ratePct": 4.825000000000003
+      "ratePct": 4.840000000000003
     },
     {
       "month": "2027-05",
-      "ratePct": 4.769999999999996
+      "ratePct": 4.780000000000001
     },
     {
       "month": "2027-06",
-      "ratePct": 4.739999999999995
+      "ratePct": 4.754999999999995
     },
     {
       "month": "2027-07",
-      "ratePct": 4.679999999999993
+      "ratePct": 4.704999999999998
     },
     {
       "month": "2027-08",
-      "ratePct": 4.620000000000005
+      "ratePct": 4.649999999999991
     },
     {
       "month": "2027-09",
-      "ratePct": 4.584999999999994
+      "ratePct": 4.614999999999995
     },
     {
       "month": "2027-10",
-      "ratePct": 4.530000000000001
+      "ratePct": 4.560000000000002
     },
     {
       "month": "2027-11",
-      "ratePct": 4.444999999999993
+      "ratePct": 4.474999999999994
     },
     {
       "month": "2027-12",
-      "ratePct": 4.420000000000002
+      "ratePct": 4.450000000000003
     },
     {
       "month": "2028-01",
-      "ratePct": 4.399999999999991
+      "ratePct": 4.439999999999998
     },
     {
       "month": "2028-02",
-      "ratePct": 4.349999999999994
+      "ratePct": 4.390000000000001
     },
     {
       "month": "2028-03",
-      "ratePct": 4.344999999999999
+      "ratePct": 4.379999999999995
     },
     {
       "month": "2028-04",
-      "ratePct": 4.299999999999997
+      "ratePct": 4.334999999999994
     },
     {
       "month": "2028-05",
-      "ratePct": 4.274999999999991
+      "ratePct": 4.310000000000002
     }
   ]
 }
