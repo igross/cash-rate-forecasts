@@ -1,9 +1,9 @@
 {
   "rate": 4.85,
-  "effectiveDate": "2026-11-04",
-  "announcedAt": "2026-11-03T03:30:00Z",
-  "nextMeeting": "2026-12-08",
+  "effectiveDate": "2026-12-09",
+  "announcedAt": "2026-12-08T03:30:00Z",
+  "nextMeeting": "2027-02-09",
   "source": "https://www.rba.gov.au/cash-rate-target-overview.html",
-  "decisionUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
-  "fetchedAt": "2026-12-07T09:03:42Z"
+  "decisionUrl": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+  "fetchedAt": "2026-12-08T04:01:35Z"
 }
