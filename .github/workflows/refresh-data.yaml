@@ -4,7 +4,7 @@ permissions:
 
 on:
   schedule:
-    - cron: '*/10 * * * *'   # Every 5 minutes - data + line chart only
+    - cron: '3,13,23,33,43,53 * * * *'  # Every 10 minutes, offset from the hour
     - cron: '0 3 * * *'     # Daily at 3am UTC - all charts
     - cron: '0 0 1 * *'     # Monthly on 1st - includes RMSEs
   push:
@@ -25,7 +25,7 @@ jobs:
     outputs:
       in_window: ${{ steps.window.outputs.in_window }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -42,9 +42,9 @@ jobs:
     # Runs for every event as before (rapid-window is skipped for non-schedule
     # events, and a gate failure never blocks the regular pipeline).
     if: ${{ !cancelled() && needs.rapid-window.outputs.in_window != 'true' }}
-    runs-on: macos-latest
+    runs-on: ${{ (github.event_name == 'pull_request' || github.event.schedule == '3,13,23,33,43,53 * * * *') && 'ubuntu-latest' || 'macos-latest' }}
     # Shared with rapid-update.yaml so regular and rapid runs never write to
-    # the repository at the same time (queued runs wait, never cancelled).
+    # the repository at the same time. GitHub can replace pending runs.
     concurrency:
       group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'cash-rate-publish' }}
       cancel-in-progress: false
@@ -53,7 +53,10 @@ jobs:
       R_KEEP_PKG_SOURCE: yes
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          # For publishing jobs, use the current branch tip after queued writers.
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
 
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -65,15 +68,37 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install --cask xquartz
 
+      - name: Install and cache lightweight R dependencies
+        if: runner.os == 'Linux'
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::tidyverse
+            any::conflicted
+            any::here
+            any::jsonlite
+            any::plotly
+            any::readrba
+            any::glue
+            any::htmlwidgets
+            any::scales
+            any::curl
+            any::xml2
+            any::memoise
+            any::bit64
+            any::R6
+            any::ragg
+
       - name: Install vctrs
+        if: runner.os == 'macOS'
         run: Rscript -e 'install.packages("vctrs")'
 
       - name: Install packages
+        if: runner.os == 'macOS'
         run: Rscript -e 'install.packages(c("tidyverse","here","jsonlite","ggrepel","viridis","conflicted","tidyr","scales","readabs","readrba","plotly","purrr","cachem","dplyr","ggpattern","ggtext","zoo","vroom"))'
 
       # ── Always: scrape data ────────────────────────────────────────────
       - name: Get data
-        if: ${{ github.event_name != 'pull_request' }}
         run: Rscript -e 'source(here::here("R","scrape_cash_rate.R"), echo = TRUE)'
 
       # ── Daily: maintain the ABS release calendar used by rapid updates ──
@@ -92,32 +117,31 @@ jobs:
 
       # ── Always: line chart ─────────────────────────────────────────────
       - name: Make line graph
-        if: ${{ github.event_name != 'pull_request' }}
         run: Rscript -e 'source(here::here("R","line_chart.R"), echo = TRUE)'
 
       # ── Daily + monthly + push: all other charts ───────────────────────
       - name: Make multi-meeting line graphs
         if: |
           ${{ github.event_name == 'push' ||
-              (github.event_name == 'schedule' && github.event.schedule != '*/5 * * * *') }}
+              (github.event_name == 'schedule' && github.event.schedule != '3,13,23,33,43,53 * * * *') }}
         run: Rscript -e 'source(here::here("R","future_meeting_line_charts.R"), echo = TRUE)'
 
       - name: Make heatmaps graph
         if: |
           ${{ github.event_name == 'push' ||
-              (github.event_name == 'schedule' && github.event.schedule != '*/5 * * * *') }}
+              (github.event_name == 'schedule' && github.event.schedule != '3,13,23,33,43,53 * * * *') }}
         run: Rscript -e 'source(here::here("R","heat_maps.R"), echo = TRUE)'
 
       - name: Make actual vs implied graph
         if: |
           ${{ github.event_name == 'push' ||
-              (github.event_name == 'schedule' && github.event.schedule != '*/5 * * * *') }}
+              (github.event_name == 'schedule' && github.event.schedule != '3,13,23,33,43,53 * * * *') }}
         run: Rscript -e 'source(here::here("R","actual_vs_implied.R"), echo = TRUE)'
 
       - name: Build ASX volatility analysis and figures
         if: |
           ${{ github.event_name == 'push' ||
-              (github.event_name == 'schedule' && github.event.schedule != '*/5 * * * *') }}
+              (github.event_name == 'schedule' && github.event.schedule != '3,13,23,33,43,53 * * * *') }}
         run: Rscript -e 'source(here::here("R","asx_volatility_pipeline.R"), echo = TRUE)'
 
 
@@ -125,7 +149,6 @@ jobs:
 
       # ── Always: rebuild index and commit ──────────────────────────────
       - name: Generate index.html from charts
-        if: ${{ github.event_name != 'pull_request' }}
         run: Rscript R/write_index_html.R
 
       - name: Commit
@@ -133,5 +156,9 @@ jobs:
         run: |
           git config --global user.name 'igross'
           git add .
-          git commit -m 'refreshing data' || echo "No changes to commit"
-          git push || echo "No changes to commit"
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'refreshing data'
+            git push
+          fi
