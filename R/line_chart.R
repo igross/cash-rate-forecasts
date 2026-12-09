@@ -543,7 +543,13 @@ previous_meeting <- meeting_schedule %>%
   slice_max(meeting_date, n = 1, with_ties = FALSE) %>%
   pull(meeting_date)
 
-start_xlim <- min(window_start, min(top3_df$scrape_time)) - minutes(30)
+# Start at the first finite model observation, not the prior meeting window.
+visible_times <- top3_df$scrape_time[
+  !is.na(top3_df$scrape_time) &
+    (is.finite(top3_df$probability) | is.finite(top3_df$probability_linear))
+]
+if (!length(visible_times)) stop("No finite probability observations to plot.")
+start_xlim <- min(visible_times)
 end_xlim <- as.POSIXct(paste(next_meeting, "18:00:00"), tz = "Australia/Melbourne")
 cat("Line chart x-axis limits:", as.character(start_xlim), "to", as.character(end_xlim), "\n")
 
