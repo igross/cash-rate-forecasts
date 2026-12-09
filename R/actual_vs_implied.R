@@ -254,17 +254,7 @@ plot_actual_filtered <- plot_actual %>%
 forecast_paths_window <- forecast_paths %>%
   mutate(scrape_date = as.Date(scrape_time)) %>%
   mutate(
-    event_reason = case_when(
-      event_type == "RBA meeting" ~ "RBA meeting (policy decision)",
-      event_type == "CPI" ~ "Inflation print (CPI release)",
-      event_type == "Labour Force" ~ "Labour Force / unemployment release",
-      event_type == "Budget" ~ "Federal budget release",
-      event_type == "Latest scrape" ~ "Most recent available futures data",
-      event_type == "Weekly archive" ~ "Historical weekly futures snapshot",
-      TRUE ~ event_type
-    ),
     tooltip_text = str_glue(
-      "Reason: {event_reason} on {format(event_time, '%d %b %Y')}<br>",
       "Scrape: {format(scrape_time, '%d %b %Y %H:%M %Z')}<br>",
       "Expiry: {format(expiry, '%b %Y')}<br>",
       "Implied rate: {scales::number(cash_rate, accuracy = 0.001)}%"
@@ -291,9 +281,7 @@ path_start_anchors <- forecast_paths_window %>%
     scrape_date,
     expiry = scrape_date,
     cash_rate,
-    event_reason,
     tooltip_text = str_glue(
-      "Reason: {event_reason} on {format(event_time, '%d %b %Y')}<br>",
       "Scrape: {format(scrape_time, '%d %b %Y %H:%M %Z')}<br>",
       "Start date: {format(scrape_date, '%d %b %Y')}<br>",
       "Implied rate: {scales::number(cash_rate, accuracy = 0.001)}%"

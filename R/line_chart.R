@@ -861,8 +861,7 @@ release_segments <- relevant_releases %>%
     yend = 100,
     text = paste0(
       "<b>", dataset, "</b><br>",
-      "Meeting: ", meeting_label, "<br>",
-      format(datetime, "%d %b %Y<br>%H:%M AEST")
+      format(with_tz(datetime, "Australia/Melbourne"), "%d %b %H:%M %Z")
     )
   )
 
@@ -874,18 +873,10 @@ line_int_plot <- top3_df %>%
     local_time = with_tz(scrape_time, "Australia/Melbourne"),
     probability_pct = probability * 100,
     linear_pct = probability_linear * 100,
-    hover_text = paste0(
-      "Meeting: ", meeting_label, "<br>",
-      "Time: ", format(local_time, "%d %b %H:%M"), "<br>",
-      "Move: ", move, "<br>",
-      "Standard model: ", percent(probability, accuracy = 1)
-    ),
-    linear_hover = paste0(
-      "Meeting: ", meeting_label, "<br>",
-      "Time: ", format(local_time, "%d %b %H:%M"), "<br>",
-      "Move: ", move, "<br>",
-      "Two-outcome linear: ", percent(probability_linear, accuracy = 1)
-    )
+    hover_time = format(local_time, "%d %b %H:%M %Z"),
+    hover_text = paste0(move, " · ", percent(probability, accuracy = 1), "<br>", hover_time),
+    linear_hover = paste0(move, " · ", percent(probability_linear, accuracy = 1),
+                          " (linear)<br>", hover_time)
   ) %>%
   arrange(move, local_time)
 
@@ -959,7 +950,7 @@ if (nrow(release_segments) > 0) {
 
 interactive_line <- interactive_line %>%
   layout(
-    hovermode = "x unified",
+    hovermode = "closest",
     legend = list(x = 1.02, y = 0.5, xanchor = "left"),
     showlegend = TRUE
   )
