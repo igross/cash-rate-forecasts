@@ -31,8 +31,6 @@ git sparse-checkout set --no-cone '/R/' '/combined_data/all_data.Rds' '/combined
 git checkout -q "$ref"
 git config user.name "Cash rate refresh"
 git config user.email "${CASH_RATE_GIT_EMAIL:-cash-rate-refresh@users.noreply.github.com}"
-args=()
-if "$scheduled" || "$publish"; then args+=(--scheduled); fi
 for attempt in 1 2 3; do
   if (( attempt > 1 )); then
     git fetch -q --depth=1 origin "$ref"
@@ -41,7 +39,11 @@ for attempt in 1 2 3; do
     git clean -q -fd -- daily_data docs/data
   fi
   mkdir -p daily_data
-  Rscript R/refresh_once.R "${args[@]}"
+  if "$scheduled" || "$publish"; then
+    Rscript R/refresh_once.R --scheduled
+  else
+    Rscript R/refresh_once.R
+  fi
   if ! "$publish"; then echo 'Dry run only; nothing pushed.'; exit 0; fi
   for path in combined_data/all_data.Rds combined_data/cash_rate.csv docs/data/cash-rate-latest.json docs/data/cash-rate-health.json; do
     [[ ! -f "$path" ]] || git add -- "$path"
