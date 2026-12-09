@@ -798,85 +798,44 @@ if (!rapid_mode) ggsave(
 # 14. CREATE INTERACTIVE VERSION WITH PROPER VERTICAL LINES
 # ------------------------------------------------------------------------------
 
-# Create base plot WITHOUT any vertical lines
 meeting_label <- format(next_meeting, "%d %b %Y")
+melbourne_plot_time <- function(t) {
+  format(t, "%Y-%m-%d %H:%M:%S", tz = "Australia/Melbourne")
+}
 
-line_int_base <- ggplot(top3_df, aes(x = with_tz(scrape_time, "Australia/Melbourne"),
-                                      y = probability,
-                                      colour = move,
-                                      group = move)) +
-  geom_line(aes(y = probability_linear), linewidth = 0.85,
-            alpha = 0.45, linetype = "dashed") +
-  geom_point(aes(y = probability_linear), size = 1, alpha = 0.45) +
-  geom_line(linewidth = 1.2) +
-  geom_point(size = 1.5) +
-  scale_colour_manual(
-    values = combined_colors,
-    name = ""
-  ) +
-  scale_x_datetime(
-    limits = c(start_xlim, end_xlim),
-    date_breaks = "2 day",
-    date_labels = "%d %b",
-    expand = c(0, 0)
-  ) +
-  scale_y_continuous(
-    limits = c(0, 1),
-    labels = percent_format(accuracy = 1),
-    expand = c(0, 0)
-  ) +
-  labs(
-    title = glue("Cash-Rate Moves for the Next Meeting on {format(next_meeting, '%d %b %Y')}"),
-    subtitle = glue("as of {format(as.Date(latest_scrape, tz = 'Australia/Melbourne'), '%d %b %Y')}"),
-    x = "Forecast date",
-    y = "Probability",
-    caption = "Lighter dashed lines: two-outcome linear probabilities (no historical-error distribution)."
-  ) +
-  aes(text = paste0(
-    "Meeting: ", meeting_label, "<br>",
-    "Time: ", format(with_tz(scrape_time, "Australia/Melbourne"), "%d %b %H:%M"), "<br>",
-    "Move: ", move, "<br>",
-    "Probability: ", percent(probability, accuracy = 1)
-  )) +
-  theme_bw() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1, size = 9),
-    axis.text.y = element_text(size = 12),
-    axis.title.x = element_text(size = 14),
-    axis.title.y = element_text(size = 14),
-    legend.position = "right",
-    legend.title = element_blank()
-  )
+# Keep historical dates and add releases from the same calendar used by
+# the update workflow. Prefer the calendar's time if a release was changed.
+calendar_file <- "combined_data/abs_release_calendar.csv"
+interactive_releases <- abs_releases
+if (file.exists(calendar_file)) {
+  calendar <- readr::read_csv(calendar_file, col_types = readr::cols(.default = "c"))
+  if (all(c("dataset", "release_date", "release_time") %in% names(calendar))) {
+    calendar <- calendar %>%
+      transmute(dataset, datetime = lubridate::ymd_hm(paste(release_date, release_time),
+                                                     tz = "Australia/Melbourne", quiet = TRUE)) %>%
+      filter(!is.na(dataset), !is.na(datetime))
+    interactive_releases <- bind_rows(calendar, abs_releases) %>%
+      mutate(local_date = as.Date(datetime, tz = "Australia/Melbourne")) %>%
+      distinct(dataset, local_date, .keep_all = TRUE)
+  }
+}
 
-# Filter releases to only show those within the chart's date range
-relevant_releases <- abs_releases %>%
-  filter(datetime >= start_xlim & datetime <= end_xlim)
-
-# Build release marker data for interactive plot
-release_segments <- relevant_releases %>%
-  transmute(
-    dataset,
-    datetime,
-    y = 0,
-    yend = 100,
-    text = paste0(
-      "<b>", dataset, "</b><br>",
-      format(with_tz(datetime, "Australia/Melbourne"), "%d %b %H:%M %Z")
-    )
-  )
+release_segments <- interactive_releases %>%
+  filter(datetime >= start_xlim & datetime <= end_xlim) %>%
+  arrange(datetime, dataset) %>%
+  mutate(local_time = melbourne_plot_time(datetime), first_in_legend = !duplicated(dataset))
 
 # Build interactive chart directly in Plotly so probability traces always render
 interactive_line <- plot_ly()
 
+fmt_hover_probability <- function(p) ifelse(is.finite(p), percent(p, accuracy = 1), "—")
 line_int_plot <- top3_df %>%
   mutate(
-    local_time = with_tz(scrape_time, "Australia/Melbourne"),
+    local_time = melbourne_plot_time(scrape_time),
     probability_pct = probability * 100,
     linear_pct = probability_linear * 100,
-    hover_time = format(local_time, "%d %b %H:%M %Z"),
-    hover_text = paste0(move, " · ", percent(probability, accuracy = 1), "<br>", hover_time),
-    linear_hover = paste0(move, " · ", percent(probability_linear, accuracy = 1),
-                          " (linear)<br>", hover_time)
+    hover_text = paste0("<b>", move, "</b> · Standard ", fmt_hover_probability(probability),
+                        " · Linear ", fmt_hover_probability(probability_linear))
   ) %>%
   arrange(move, local_time)
 
@@ -911,36 +870,42 @@ for (mv in unique(as.character(line_int_plot$move))) {
       opacity = 0.45,
       line = list(color = unname(move_colors[[mv]]), width = 1, dash = "dash"),
       marker = if (dplyr::n_distinct(mv_data$local_time) < 2L) list(color = unname(move_colors[[mv]]), size = 6) else NULL,
-      text = ~linear_hover, hovertemplate = "%{text}<extra></extra>",
+      # The solid trace carries both values; omit the duplicate dashed row.
+      hoverinfo = "skip",
       inherit = FALSE
     )
 }
 
-# Add ABS release markers directly in Plotly.
+# One legend item per ABS series in the displayed window. Toggle the whole
+# series together, including its hover markers, with the legend.
 if (nrow(release_segments) > 0) {
   for (i in seq_len(nrow(release_segments))) {
     seg <- release_segments[i, ]
-    seg_col <- if (!is.null(abs_colors[[seg$dataset]])) abs_colors[[seg$dataset]] else "#808080"
+    seg_col <- if (seg$dataset %in% names(abs_colors)) unname(abs_colors[[seg$dataset]]) else "#808080"
+    seg_group <- paste0("ABS / ", seg$dataset)
 
     interactive_line <- interactive_line %>%
       add_trace(
         type = "scatter",
         mode = "lines",
-        x = c(seg$datetime, seg$datetime),
-        y = c(seg$y, seg$yend),
+        x = rep(seg$local_time, 2),
+        y = c(0, 100),
+        name = seg$dataset,
+        legendgroup = seg_group,
         line = list(color = seg_col, dash = "dash", width = 1),
-        text = c(seg$text, seg$text),
-        hovertemplate = "%{text}<extra></extra>",
-        showlegend = FALSE,
+        hoverinfo = "skip",
+        showlegend = seg$first_in_legend,
         inherit = FALSE
       ) %>%
       add_trace(
         type = "scatter",
         mode = "markers",
-        x = seg$datetime,
+        x = seg$local_time,
         y = 98,
+        name = seg$dataset,
+        legendgroup = seg_group,
         marker = list(size = 8, symbol = "line-ns-open", color = seg_col),
-        text = seg$text,
+        text = seg$dataset,
         hovertemplate = "%{text}<extra></extra>",
         showlegend = FALSE,
         inherit = FALSE
@@ -950,7 +915,7 @@ if (nrow(release_segments) > 0) {
 
 interactive_line <- interactive_line %>%
   layout(
-    hovermode = "closest",
+    hovermode = "x unified",
     legend = list(x = 1.02, y = 0.5, xanchor = "left"),
     showlegend = TRUE
   )
@@ -968,6 +933,9 @@ interactive_line <- interactive_line %>%
       tickmode = "linear",
       dtick = 2 * 24 * 60 * 60 * 1000,
       tickformat = "%d %b",
+      # d3 time formats allow literal text before the date. Plotly displays
+      # this as a single heading above all traces at the hovered x value.
+      hoverformat = paste0("Meeting ", meeting_label, " · %d %b %H:%M Melbourne"),
       showticklabels = TRUE,
       showline = TRUE,
       linecolor = "#333333",
@@ -979,9 +947,14 @@ interactive_line <- interactive_line %>%
       range = c(plotly_start_xlim, plotly_end_xlim)
     ),
     yaxis = list(
-      title = "Probability (%)",
-      tickformat = ",.0f",
+      title = "Probability",
+      tickformat = "d",
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 20,
+      ticksuffix = "%",
       range = c(0, 100),
+      fixedrange = TRUE,
       showline = TRUE,
       linecolor = "#333333",
       linewidth = 1,
