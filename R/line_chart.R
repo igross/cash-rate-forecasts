@@ -912,7 +912,7 @@ if (nrow(release_segments) > 0) {
         legendgroup = seg_group,
         marker = list(size = 8, symbol = "line-ns-open", color = seg_col),
         text = seg$dataset,
-        hovertemplate = "%{text}<extra></extra>",
+        hovertemplate = paste0(seg$dataset, "<extra></extra>"),
         showlegend = FALSE,
         inherit = FALSE
       )
@@ -941,7 +941,7 @@ interactive_line <- interactive_line %>%
       tickformat = "%d %b",
       # d3 time formats allow literal text before the date. Plotly displays
       # this as a single heading above all traces at the hovered x value.
-      hoverformat = paste0("Meeting ", meeting_label, " · %d %b %H:%M Melbourne"),
+      hoverformat = paste0("Meeting ", meeting_label, " · %d %b %Y, %H:%M Melbourne"),
       showticklabels = TRUE,
       showline = TRUE,
       linecolor = "#333333",
@@ -979,6 +979,21 @@ interactive_line <- interactive_line %>%
       )
     )
   )
+
+# R Plotly recycles hoverinfo over the points in each trace. Plotly.js
+# needs scalar "skip" to exclude a trace before it selects the unified
+# hover heading; an array of "skip" values can leave that heading blank.
+interactive_line <- plotly::plotly_build(interactive_line)
+interactive_line$x$data <- lapply(interactive_line$x$data, function(trace) {
+  if (length(trace$hoverinfo) && all(trace$hoverinfo == "skip")) {
+    trace$hoverinfo <- jsonlite::unbox("skip")
+  } else if (length(trace$hovertemplate)) {
+    trace$hoverinfo <- jsonlite::unbox("x+text")
+    template <- unique(trace$hovertemplate)
+    if (length(template) == 1L) trace$hovertemplate <- jsonlite::unbox(template)
+  }
+  trace
+})
 
 # Save interactive HTML
 htmlwidgets::saveWidget(
