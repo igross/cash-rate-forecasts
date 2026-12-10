@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T12:30:13Z",
-  "quoteObservedAt": "2026-12-10T11:30:13Z",
+  "checkedAt": "2026-12-10T12:45:12Z",
+  "quoteObservedAt": "2026-12-10T12:45:12Z",
   "quoteDate": "2026-12-10",
-  "marketChanged": false
+  "marketChanged": true
 }
