@@ -912,7 +912,7 @@ if (nrow(release_segments) > 0) {
         legendgroup = seg_group,
         marker = list(size = 8, symbol = "line-ns-open", color = seg_col),
         text = seg$dataset,
-        hovertemplate = "%{text}<extra></extra>",
+        hovertemplate = paste0(seg$dataset, "<extra></extra>"),
         showlegend = FALSE,
         inherit = FALSE
       )
@@ -989,7 +989,8 @@ interactive_line$x$data <- lapply(interactive_line$x$data, function(trace) {
     trace$hoverinfo <- jsonlite::unbox("skip")
   } else if (length(trace$hovertemplate)) {
     trace$hoverinfo <- jsonlite::unbox("x+text")
-    trace$hovertemplate <- jsonlite::unbox("%{text}<extra></extra>")
+    template <- unique(trace$hovertemplate)
+    if (length(template) == 1L) trace$hovertemplate <- jsonlite::unbox(template)
   }
   trace
 })
