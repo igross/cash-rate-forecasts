@@ -941,7 +941,7 @@ interactive_line <- interactive_line %>%
       tickformat = "%d %b",
       # d3 time formats allow literal text before the date. Plotly displays
       # this as a single heading above all traces at the hovered x value.
-      hoverformat = paste0("Meeting ", meeting_label, " · %d %b %H:%M Melbourne"),
+      hoverformat = paste0("Meeting ", meeting_label, " · %d %b %Y, %H:%M Melbourne"),
       showticklabels = TRUE,
       showline = TRUE,
       linecolor = "#333333",
@@ -979,6 +979,20 @@ interactive_line <- interactive_line %>%
       )
     )
   )
+
+# R Plotly recycles hoverinfo over the points in each trace. Plotly.js
+# needs scalar "skip" to exclude a trace before it selects the unified
+# hover heading; an array of "skip" values can leave that heading blank.
+interactive_line <- plotly::plotly_build(interactive_line)
+interactive_line$x$data <- lapply(interactive_line$x$data, function(trace) {
+  if (length(trace$hoverinfo) && all(trace$hoverinfo == "skip")) {
+    trace$hoverinfo <- jsonlite::unbox("skip")
+  } else if (length(trace$hovertemplate)) {
+    trace$hoverinfo <- jsonlite::unbox("x+text")
+    trace$hovertemplate <- jsonlite::unbox("%{text}<extra></extra>")
+  }
+  trace
+})
 
 # Save interactive HTML
 htmlwidgets::saveWidget(
