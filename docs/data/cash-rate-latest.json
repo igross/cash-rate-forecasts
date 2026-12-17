@@ -3,7 +3,7 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-12-17T05:30:17Z",
+  "scrapedAt": "2026-12-17T05:46:17Z",
   "quoteDate": "2026-12-17",
   "points": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "month": "2027-02",
-      "ratePct": 4.829999999999998
+      "ratePct": 4.840000000000003
     },
     {
       "month": "2027-03",
-      "ratePct": 4.819999999999993
+      "ratePct": 4.810000000000002
     },
     {
       "month": "2027-04",
-      "ratePct": 4.760000000000005
+      "ratePct": 4.780000000000001
     },
     {
       "month": "2027-05",
@@ -32,51 +32,51 @@
     },
     {
       "month": "2027-06",
-      "ratePct": 4.625
+      "ratePct": 4.655000000000001
     },
     {
       "month": "2027-07",
-      "ratePct": 4.560000000000002
+      "ratePct": 4.590000000000003
     },
     {
       "month": "2027-08",
-      "ratePct": 4.484999999999999
+      "ratePct": 4.515000000000001
     },
     {
       "month": "2027-09",
-      "ratePct": 4.439999999999998
+      "ratePct": 4.474999999999994
     },
     {
       "month": "2027-10",
-      "ratePct": 4.375
+      "ratePct": 4.405000000000001
     },
     {
       "month": "2027-11",
-      "ratePct": 4.284999999999997
+      "ratePct": 4.314999999999998
     },
     {
       "month": "2027-12",
-      "ratePct": 4.25
+      "ratePct": 4.289999999999992
     },
     {
       "month": "2028-01",
-      "ratePct": 4.230000000000004
+      "ratePct": 4.269999999999996
     },
     {
       "month": "2028-02",
-      "ratePct": 4.159999999999997
+      "ratePct": 4.200000000000003
     },
     {
       "month": "2028-03",
-      "ratePct": 4.149999999999991
+      "ratePct": 4.189999999999998
     },
     {
       "month": "2028-04",
-      "ratePct": 4.094999999999999
+      "ratePct": 4.134999999999991
     },
     {
       "month": "2028-05",
-      "ratePct": 4.069999999999993
+      "ratePct": 4.105000000000004
     }
   ]
 }
