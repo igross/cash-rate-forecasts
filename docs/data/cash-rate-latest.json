@@ -3,7 +3,7 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-12-18T05:15:13Z",
+  "scrapedAt": "2026-12-18T05:30:13Z",
   "quoteDate": "2026-12-18",
   "points": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "month": "2027-03",
-      "ratePct": 4.810000000000002
+      "ratePct": 4.834999999999994
     },
     {
       "month": "2027-04",
