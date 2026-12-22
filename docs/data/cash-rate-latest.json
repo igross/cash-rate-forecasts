@@ -3,8 +3,8 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-12-22T05:15:22Z",
-  "quoteDate": "2026-12-21",
+  "scrapedAt": "2026-12-22T05:45:33Z",
+  "quoteDate": "2026-12-22",
   "points": [
     {
       "month": "2026-12",
@@ -20,7 +20,7 @@
     },
     {
       "month": "2027-03",
-      "ratePct": 4.810000000000002
+      "ratePct": 4.825000000000003
     },
     {
       "month": "2027-04",
@@ -28,55 +28,55 @@
     },
     {
       "month": "2027-05",
-      "ratePct": 4.719999999999999
+      "ratePct": 4.715000000000003
     },
     {
       "month": "2027-06",
-      "ratePct": 4.679999999999993
+      "ratePct": 4.689999999999998
     },
     {
       "month": "2027-07",
-      "ratePct": 4.625
+      "ratePct": 4.635000000000005
     },
     {
       "month": "2027-08",
-      "ratePct": 4.545000000000002
+      "ratePct": 4.564999999999998
     },
     {
       "month": "2027-09",
-      "ratePct": 4.504999999999995
+      "ratePct": 4.524999999999991
     },
     {
       "month": "2027-10",
-      "ratePct": 4.444999999999993
+      "ratePct": 4.459999999999994
     },
     {
       "month": "2027-11",
-      "ratePct": 4.364999999999995
+      "ratePct": 4.390000000000001
     },
     {
       "month": "2027-12",
-      "ratePct": 4.329999999999998
+      "ratePct": 4.359999999999999
     },
     {
       "month": "2028-01",
-      "ratePct": 4.310000000000002
+      "ratePct": 4.340000000000003
     },
     {
       "month": "2028-02",
-      "ratePct": 4.245000000000005
+      "ratePct": 4.269999999999996
     },
     {
       "month": "2028-03",
-      "ratePct": 4.234999999999999
+      "ratePct": 4.254999999999995
     },
     {
       "month": "2028-04",
-      "ratePct": 4.179999999999993
+      "ratePct": 4.200000000000003
     },
     {
       "month": "2028-05",
-      "ratePct": 4.155000000000001
+      "ratePct": 4.174999999999997
     }
   ]
 }
