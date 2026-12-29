@@ -3,7 +3,7 @@
   "source": "igross/cash-rate-forecasts",
   "sourceUrl": "https://github.com/igross/cash-rate-forecasts",
   "definition": "ASX cash-rate futures-implied monthly average (100 minus contract price)",
-  "scrapedAt": "2026-12-29T05:30:24Z",
+  "scrapedAt": "2026-12-29T05:45:16Z",
   "quoteDate": "2026-12-29",
   "points": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "month": "2027-05",
-      "ratePct": 4.745000000000005
+      "ratePct": 4.734999999999999
     },
     {
       "month": "2027-06",
@@ -36,47 +36,47 @@
     },
     {
       "month": "2027-07",
-      "ratePct": 4.670000000000002
+      "ratePct": 4.679999999999993
     },
     {
       "month": "2027-08",
-      "ratePct": 4.599999999999994
+      "ratePct": 4.609999999999999
     },
     {
       "month": "2027-09",
-      "ratePct": 4.564999999999998
+      "ratePct": 4.575000000000003
     },
     {
       "month": "2027-10",
-      "ratePct": 4.504999999999995
+      "ratePct": 4.515000000000001
     },
     {
       "month": "2027-11",
-      "ratePct": 4.424999999999997
+      "ratePct": 4.435000000000002
     },
     {
       "month": "2027-12",
-      "ratePct": 4.390000000000001
+      "ratePct": 4.405000000000001
     },
     {
       "month": "2028-01",
-      "ratePct": 4.370000000000005
+      "ratePct": 4.384999999999991
     },
     {
       "month": "2028-02",
-      "ratePct": 4.299999999999997
+      "ratePct": 4.314999999999998
     },
     {
       "month": "2028-03",
-      "ratePct": 4.289999999999992
+      "ratePct": 4.304999999999993
     },
     {
       "month": "2028-04",
-      "ratePct": 4.234999999999999
+      "ratePct": 4.25
     },
     {
       "month": "2028-05",
-      "ratePct": 4.204999999999998
+      "ratePct": 4.224999999999994
     }
   ]
 }
